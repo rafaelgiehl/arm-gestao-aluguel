@@ -1,0 +1,80 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<main class="container pb-5" style="max-width: 720px;">
+  <h1 class="h4 mb-3"><%= cliente && cliente._id ? 'Editar Cliente' : 'Cadastrar Cliente' %></h1>
+
+  <% if (erro) { %>
+    <div class="alert alert-danger"><%= erro %></div>
+  <% } %>
+
+  <form action="<%= acao %>" method="POST" class="card border-0 shadow-sm">
+    <div class="card-body">
+      <div class="mb-3">
+        <label class="form-label">Nome / Razão Social *</label>
+        <input
+          type="text"
+          name="nome"
+          class="form-control"
+          required
+          value="<%= cliente ? cliente.nome : '' %>"
+          placeholder="Ex.: Construtora Silva & Santos Ltda"
+        />
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label">CPF / CNPJ *</label>
+          <input
+            type="text"
+            name="cpfCnpj"
+            class="form-control"
+            required
+            value="<%= cliente ? cliente.cpfCnpj : '' %>"
+            placeholder="Ex.: 12.345.678/0001-90"
+          />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Telefone *</label>
+          <input
+            type="text"
+            name="telefone"
+            class="form-control"
+            required
+            value="<%= cliente ? cliente.telefone : '' %>"
+            placeholder="Ex.: (54) 99999-0000"
+          />
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">E-mail</label>
+        <input
+          type="email"
+          name="email"
+          class="form-control"
+          value="<%= cliente ? cliente.email : '' %>"
+          placeholder="Ex.: contato@construtora.com.br"
+        />
+      </div>
+
+      <div class="form-check mb-4">
+        <input
+          class="form-check-input"
+          type="checkbox"
+          name="ativo"
+          id="ativo"
+          <%= (!cliente || cliente.ativo) ? 'checked' : '' %>
+        />
+        <label class="form-check-label" for="ativo">Cliente ativo</label>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a href="/clientes" class="btn btn-outline-secondary">Voltar para a lista</a>
+      </div>
+    </div>
+  </form>
+</main>
+</body>
+</html>

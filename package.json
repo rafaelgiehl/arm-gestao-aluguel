@@ -1,0 +1,16 @@
+{
+  "name": "arm-locacao-equipamentos",
+  "version": "1.0.0",
+  "description": "Sistema administrativo ARM - Gestão de Aluguel de Equipamentos",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "mongoose": "^8.5.1"
+  }
+}

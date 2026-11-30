@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+
+<h3 class="mb-3">Editar Equipamento</h3>
+
+<form action="/equipamento/edt/<%= equipamento._id %>" method="post" class="card p-4 shadow-sm border-0">
+  <div class="mb-3">
+    <label class="form-label">Nome</label>
+    <input type="text" name="nome" value="<%= equipamento.nome %>" class="form-control" required>
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Código de Série</label>
+      <input type="text" name="codigoSerie" value="<%= equipamento.codigoSerie %>" class="form-control" required>
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Categoria</label>
+      <input type="text" name="categoria" value="<%= equipamento.categoria %>" class="form-control" required>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Valor da Diária (R$)</label>
+      <input type="number" step="0.01" name="valorDiaria" value="<%= equipamento.valorDiaria %>" class="form-control" required>
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Disponibilidade</label>
+      <select name="disponivel" class="form-select">
+        <option value="true" <%= equipamento.disponivel ? 'selected' : '' %>>Disponível</option>
+        <option value="false" <%= !equipamento.disponivel ? 'selected' : '' %>>Indisponível</option>
+      </select>
+    </div>
+  </div>
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-warning">Atualizar</button>
+    <a href="/equipamento/lst" class="btn btn-outline-secondary">Cancelar</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

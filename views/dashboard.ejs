@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+
+<h2 class="mb-4">Painel Administrativo — ARM</h2>
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title text-muted">Equipamentos</h5>
+        <p class="display-6 fw-bold"><%= totalEquipamentos %></p>
+        <a href="/equipamento/lst" class="btn btn-warning btn-sm">Gerenciar</a>
+        <a href="/equipamento/add" class="btn btn-outline-dark btn-sm">+ Novo</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title text-muted">Clientes</h5>
+        <p class="display-6 fw-bold"><%= totalClientes %></p>
+        <a href="/cliente/lst" class="btn btn-warning btn-sm">Gerenciar</a>
+        <a href="/cliente/add" class="btn btn-outline-dark btn-sm">+ Novo</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title text-muted">Contratos de Locação</h5>
+        <p class="display-6 fw-bold"><%= totalContratos %></p>
+        <a href="/contrato/lst" class="btn btn-warning btn-sm">Gerenciar</a>
+        <a href="/contrato/add" class="btn btn-outline-dark btn-sm">+ Novo</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,56 @@
+<%- include('../partials/header') %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Clientes</h3>
+  <a href="/cliente/add" class="btn btn-warning">+ Novo Cliente</a>
+</div>
+
+<form action="/cliente/lst" method="post" class="row g-2 mb-4">
+  <div class="col-md-8">
+    <input type="text" name="pesquisar" value="<%= pesquisar %>" class="form-control" placeholder="Pesquisar por nome ou CPF/CNPJ...">
+  </div>
+  <div class="col-md-4 d-flex gap-2">
+    <button type="submit" class="btn btn-dark">Buscar</button>
+    <a href="/cliente/lst" class="btn btn-outline-secondary">Limpar</a>
+  </div>
+</form>
+
+<% if (mensagemVazia) { %>
+  <div class="alert alert-info"><%= mensagemVazia %></div>
+<% } else { %>
+  <div class="table-responsive bg-white rounded shadow-sm">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-dark">
+        <tr>
+          <th>Nome</th>
+          <th>CPF/CNPJ</th>
+          <th>Telefone</th>
+          <th>E-mail</th>
+          <th>Situação</th>
+          <th class="text-end">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% clientes.forEach(item => { %>
+          <tr>
+            <td><%= item.nome %></td>
+            <td><%= item.cpfCnpj %></td>
+            <td><%= item.telefone %></td>
+            <td><%= item.email || '-' %></td>
+            <td>
+              <span class="badge <%= item.ativo ? 'bg-success' : 'bg-secondary' %>">
+                <%= item.ativo ? 'Ativo' : 'Inativo' %>
+              </span>
+            </td>
+            <td class="text-end">
+              <a href="/cliente/edt/<%= item._id %>" class="btn btn-sm btn-outline-primary">Editar</a>
+              <a href="/cliente/del/<%= item._id %>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Deseja realmente excluir este cliente?')">Excluir</a>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>

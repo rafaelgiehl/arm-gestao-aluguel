@@ -1,0 +1,40 @@
+<%- include('../partials/header') %>
+
+<h3 class="mb-3">Editar Contrato de Locação</h3>
+
+<form action="/contrato/edt/<%= contrato._id %>" method="post" class="card p-4 shadow-sm border-0">
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Número do Contrato</label>
+      <input type="text" name="numeroContrato" value="<%= contrato.numeroContrato %>" class="form-control" required>
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Status</label>
+      <select name="status" class="form-select" required>
+        <option value="Em Andamento" <%= contrato.status === 'Em Andamento' ? 'selected' : '' %>>Em Andamento</option>
+        <option value="Concluído" <%= contrato.status === 'Concluído' ? 'selected' : '' %>>Concluído</option>
+        <option value="Atrasado" <%= contrato.status === 'Atrasado' ? 'selected' : '' %>>Atrasado</option>
+      </select>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Data de Retirada</label>
+      <input type="date" name="dataRetirada" value="<%= contrato.dataRetirada ? contrato.dataRetirada.toISOString().split('T')[0] : '' %>" class="form-control" required>
+    </div>
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Data de Devolução Prevista</label>
+      <input type="date" name="dataDevolucaoPrevista" value="<%= contrato.dataDevolucaoPrevista ? contrato.dataDevolucaoPrevista.toISOString().split('T')[0] : '' %>" class="form-control" required>
+    </div>
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Valor Total (R$)</label>
+      <input type="number" step="0.01" name="valorTotal" value="<%= contrato.valorTotal %>" class="form-control" required>
+    </div>
+  </div>
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-warning">Atualizar</button>
+    <a href="/contrato/lst" class="btn btn-outline-secondary">Cancelar</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>
